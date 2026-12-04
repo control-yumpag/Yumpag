@@ -32,11 +32,11 @@
 .ntb{position:relative;display:inline-flex;font:500 13px/1.2 "IBM Plex Sans",system-ui,sans-serif}
 .ntb-btn{display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
 .ntb-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ntb-btn .ntb-v{font-size:10px;opacity:.8;transition:transform .15s}
+.ntb-btn .ntb-v{font-size:10px;opacity:.8;transition:transform .28s ease}
 .ntb.abierto .ntb-btn .ntb-v{transform:rotate(180deg)}
 .ntb-btn:not(.iconbtn){border:1px solid rgba(255,255,255,.35);background:rgba(18,32,28,.55);color:#fff;border-radius:999px;padding:6px 12px}
 .ntb-menu{position:fixed;top:0;left:0;z-index:10050;min-width:268px;background:#16211e;color:#fff;border:1px solid rgba(177,204,61,.35);
-  border-radius:12px;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.35);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .14s,transform .14s}
+  border-radius:12px;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.35);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .28s ease,transform .28s cubic-bezier(.4,0,.2,1)}
 .ntb-menu.abierto{opacity:1;transform:none;pointer-events:auto}
 .ntb-menu::before{content:"";position:absolute;top:-9px;right:0;left:0;height:9px}
 .ntb-menu a{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:0 10px;padding:7px 9px;border-radius:8px;color:#fff;text-decoration:none}
@@ -71,11 +71,8 @@
     const abrir = (v) => { clearTimeout(tm); if (v) ubicar(); cont.classList.toggle('abierto', v); menu.classList.toggle('abierto', v); btn.setAttribute('aria-expanded', String(v)); };
     addEventListener('resize', () => abrir(false)); addEventListener('scroll', () => { if (abierto()) ubicar(); }, true);
     btn.addEventListener('click', (e) => { e.stopPropagation(); abrir(!abierto()); if (abierto()) { const a = menu.querySelector('a:not(.aqui)'); if (a && e.detail === 0) a.focus(); } });
-    // con el ratón se abre al pasar el puntero (sin clic) y se cierra al salir; en pantallas táctiles, con el toque
-    [cont, menu].forEach((el) => {
-      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { clearTimeout(tm); if (!abierto()) tm = setTimeout(() => abrir(true), 120); } });
-      el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { clearTimeout(tm); tm = setTimeout(() => abrir(false), 280); } });
-    });
+    // 04-Dic-26 · a pedido del usuario el menú se despliega solo con clic en el botón (ya no al pasar el puntero);
+    // se cierra con otro clic en el botón, con un clic fuera o con Escape
     document.addEventListener('click', (e) => { if (!cont.contains(e.target) && !menu.contains(e.target)) abrir(false); });
     document.addEventListener('keydown', (e) => {
       if (!abierto()) return;
