@@ -73,16 +73,17 @@ body{font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;color:var(--tinta);backg
 .guia{font-size:13px;color:var(--gris);margin:0 0 18px}
 /* 24-Oct-26 · lista de tableros con vista previa (propuesta A elegida por el usuario) */
 .tabs{display:flex;flex-direction:column;gap:8px}
-.tab{display:grid;grid-template-columns:36px 1fr auto 12px;align-items:center;gap:0 12px;width:100%;text-align:left;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:10px 14px;cursor:pointer;font:inherit;color:var(--tinta);transition:background .18s,border-color .18s,box-shadow .18s}
-.tab .gl{width:36px;height:36px;border-radius:10px;background:rgba(31,78,69,.08);display:grid;place-items:center;color:var(--pino);transition:background .18s,color .18s}
+.tab{display:grid;grid-template-columns:36px 1fr auto 12px;align-items:center;gap:0 12px;width:100%;text-align:left;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:10px 14px;cursor:pointer;font:inherit;color:var(--tinta);transition:background .38s ease,border-color .38s ease,box-shadow .38s ease,color .38s ease}
+.tab .gl{width:36px;height:36px;border-radius:10px;background:rgba(31,78,69,.08);display:grid;place-items:center;color:var(--pino);transition:background .38s ease,color .38s ease}
 .tab .gl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tab .nm{min-width:0}
 .tab .nm i{display:block;font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--pino-2)}
 .tab .nm b{display:block;font:600 15.5px/1.25 "Archivo",sans-serif}
 .tab .dt{font-size:12.5px;color:var(--gris);white-space:nowrap}
 .tab .ch{color:var(--gris);font-size:18px;line-height:1}
-.tab .prev{grid-column:2 / -1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s ease}
-.tab .prev > span{overflow:hidden;min-height:0}
+.tab .prev{grid-column:2 / -1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.4,0,.2,1)}
+.tab .prev > span{overflow:hidden;min-height:0;opacity:0;transition:opacity .3s ease}
+/* 04-Dic-26 · transición más suave a pedido del usuario («está muy rápida»): despliegue .5s, colores .38s y el texto aparece con fundido */
 .tab .ds{display:block;padding-top:9px;font-size:13.5px;line-height:1.45;color:#d7e6e1}
 .tab .cf{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:10px}
 .tab .cf > span{font-size:11.5px;color:#a9c8bf;line-height:1.25}
@@ -92,8 +93,9 @@ body{font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;color:var(--tinta);backg
 .tab:hover .gl,.tab:focus-visible .gl,.tab.hi .gl,.tab.ab .gl{background:rgba(177,204,61,.16);color:var(--lima)}
 .tab:hover .nm i,.tab:focus-visible .nm i,.tab.hi .nm i,.tab.ab .nm i{color:var(--lima)}
 .tab:hover .dt,.tab:focus-visible .dt,.tab.hi .dt,.tab.ab .dt,.tab:hover .ch,.tab:focus-visible .ch,.tab.hi .ch,.tab.ab .ch{color:#cfe0da}
-.tab:hover .prev,.tab:focus-visible .prev,.tab.hi .prev,.tab.ab .prev{grid-template-rows:1fr}
-@media (prefers-reduced-motion:reduce){.tab,.tab .prev,.tab .gl{transition:none}}
+.tab:hover .prev,.tab:focus-visible .prev,.tab.hi .prev,.tab.ab .prev{grid-template-rows:1fr;transition-delay:.06s}
+.tab:hover .prev > span,.tab:focus-visible .prev > span,.tab.hi .prev > span,.tab.ab .prev > span{opacity:1;transition:opacity .4s ease .2s}
+@media (prefers-reduced-motion:reduce){.tab,.tab .prev,.tab .prev > span,.tab .gl{transition:none !important}}
 [hidden]{display:none !important}
 button:focus-visible{outline:3px solid var(--lima);outline-offset:2px}
 .msg{min-height:22px;margin-top:12px;font-size:14px;color:var(--error)}
