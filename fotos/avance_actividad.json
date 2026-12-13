@@ -1430,6 +1430,28 @@
 "Concreto": 59.49,
 "Relleno": 0.33,
 "PAT": 7.0
+},
+"2026-12-11": {
+"Caminos": 97.84,
+"Excavación": 87.04,
+"Solado": 83.62,
+"Stub": 84.81,
+"Acero": 71.76,
+"Encofrado": 72.62,
+"Concreto": 59.49,
+"Relleno": 0.33,
+"PAT": 7.0
+},
+"2026-12-12": {
+"Caminos": 97.84,
+"Excavación": 87.06,
+"Solado": 83.62,
+"Stub": 84.81,
+"Acero": 71.76,
+"Encofrado": 72.62,
+"Concreto": 59.49,
+"Relleno": 0.33,
+"PAT": 7.0
 }
 }
 }
